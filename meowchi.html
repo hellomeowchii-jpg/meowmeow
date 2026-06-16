@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meowchi — Delight in Every Bite</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A2E5C;
+    --beige: #C7B18A;
+    --beige-light: #EDE3D3;
+    --charcoal: #333333;
+    --off-white: #F8F6F2;
+    --light-gray: #EAEAEA;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--off-white);
+    color: var(--charcoal);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--navy);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-cat {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 0.5px;
+  }
+
+  .nav-wa {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: #25D366;
+    color: white;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .nav-wa svg { width: 16px; height: 16px; fill: white; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--navy);
+    padding: 52px 24px 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 40px;
+    background: var(--off-white);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(199,177,138,0.18);
+    border: 1px solid rgba(199,177,138,0.4);
+    color: var(--beige);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero-logo-wrap {
+    margin-bottom: 20px;
+  }
+
+  .hero-cat-svg {
+    width: 80px;
+    height: 80px;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 10vw, 68px);
+    font-weight: 600;
+    color: var(--white);
+    line-height: 1.05;
+    letter-spacing: -1px;
+    margin-bottom: 10px;
+  }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    color: var(--beige);
+    font-size: 18px;
+    margin-bottom: 28px;
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-bottom: 32px;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8);
+    font-size: 12px;
+    padding: 5px 13px;
+    border-radius: 20px;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--beige);
+    color: var(--navy);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 15px;
+    padding: 13px 28px;
+    border-radius: 30px;
+    transition: transform 0.2s, background 0.2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); background: #d4bc97; }
+  .hero-cta svg { width: 18px; height: 18px; fill: var(--navy); }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 48px 20px; }
+
+  .section-label {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--beige);
+    margin-bottom: 6px;
+    font-weight: 500;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 28px;
+    line-height: 1.15;
+  }
+
+  /* ── MENU TABS ── */
+  .menu-section { background: var(--off-white); }
+
+  .tab-scroll {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 28px;
+    scrollbar-width: none;
+  }
+  .tab-scroll::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1.5px solid var(--light-gray);
+    background: var(--white);
+    color: var(--charcoal);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── MENU CARDS ── */
+  .menu-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  @media (min-width: 500px) {
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  .menu-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px;
+    border: 1px solid var(--light-gray);
+    position: relative;
+    transition: box-shadow 0.2s;
+  }
+  .menu-card:hover { box-shadow: 0 4px 20px rgba(10,46,92,0.08); }
+
+  .menu-card-name {
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--navy);
+    margin-bottom: 4px;
+  }
+
+  .menu-card-desc {
+    font-size: 12.5px;
+    color: #888;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .price-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+
+  .price-chip {
+    background: var(--beige-light);
+    color: var(--navy);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 9px;
+    background: var(--navy);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .add-btn:hover { background: #0d3a73; }
+  .add-btn.added { background: #25D366; }
+
+  /* variant select */
+  .variant-select {
+    width: 100%;
+    padding: 7px 10px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    color: var(--charcoal);
+    background: var(--off-white);
+    margin-bottom: 10px;
+    appearance: none;
+    cursor: pointer;
+  }
+
+  /* ── CART ── */
+  .cart-section {
+    background: var(--white);
+    border-top: 1px solid var(--light-gray);
+  }
+
+  .cart-empty {
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+    padding: 20px 0;
+  }
+
+  .cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--light-gray);
+    gap: 10px;
+  }
+
+  .cart-item-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    flex: 1;
+  }
+
+  .cart-item-variant {
+    font-size: 11px;
+    color: #999;
+  }
+
+  .cart-item-price {
+    font-size: 13px;
+    color: var(--charcoal);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .qty-ctrl {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .qty-btn {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    border: 1.5px solid var(--light-gray);
+    background: white;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--navy);
+    font-weight: 600;
+    line-height: 1;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--beige-light); }
+
+  .qty-num {
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 18px;
+    text-align: center;
+  }
+
+  .cart-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    margin-top: 4px;
+  }
+
+  .cart-total-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  .cart-total-price {
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  /* ── ORDER FORM ── */
+  .form-section { background: var(--off-white); }
+
+  .form-group {
+    margin-bottom: 16px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--navy);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    color: var(--charcoal);
+    background: var(--white);
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    outline: none;
+    border-color: var(--beige);
+  }
+
+  .form-textarea { height: 80px; resize: vertical; }
+
+  .delivery-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .delivery-opt {
+    border: 1.5px solid var(--light-gray);
+    border-radius: 10px;
+    padding: 12px 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--white);
+  }
+  .delivery-opt.selected {
+    border-color: var(--navy);
+    background: rgba(10,46,92,0.04);
+  }
+  .delivery-opt-title { font-size: 13px; font-weight: 500; color: var(--navy); }
+  .delivery-opt-sub { font-size: 11px; color: #999; margin-top: 2px; }
+
+  .area-select-wrap { display: none; margin-top: 12px; }
+  .area-select-wrap.visible { display: block; }
+
+  .order-btn {
+    width: 100%;
+    padding: 16px;
+    background: #25D366;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 24px;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .order-btn:hover { background: #1ebe5a; transform: translateY(-1px); }
+  .order-btn svg { width: 22px; height: 22px; fill: white; }
+
+  .order-note {
+    font-size: 12px;
+    color: #999;
+    text-align: center;
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* ── DELIVERY INFO ── */
+  .delivery-section {
+    background: var(--navy);
+    color: white;
+  }
+
+  .delivery-section .section-title { color: var(--white); }
+
+  .area-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .area-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .area-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 3px;
+  }
+
+  .area-fee {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--beige);
+  }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .info-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px;
+  }
+
+  .info-icon { font-size: 22px; margin-bottom: 6px; }
+  .info-card-label { font-size: 11px; color: rgba(255,255,255,0.5); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+  .info-card-val { font-size: 13px; color: white; font-weight: 500; line-height: 1.4; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--charcoal);
+    padding: 32px 20px;
+    text-align: center;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+  }
+
+  footer .footer-brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--beige);
+    margin-bottom: 4px;
+  }
+
+  footer .footer-tagline {
+    font-style: italic;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .footer-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--beige); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--navy);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 999;
+    transition: transform 0.3s ease;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── CART FLOAT ── */
+  .cart-float {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    z-index: 200;
+    background: var(--navy);
+    color: white;
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px rgba(10,46,92,0.3);
+    cursor: pointer;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+  .cart-float:hover { transform: scale(1.08); }
+  .cart-float svg { width: 24px; height: 24px; fill: white; }
+
+  .cart-badge {
+    position: absolute;
+    top: -2px; right: -2px;
+    background: var(--beige);
+    color: var(--navy);
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    display: none;
+  }
+
+  /* cart float hide when scrolled to cart */
+  .cart-float.hidden-float { display: none; }
+
+  @media (min-width: 640px) {
+    nav { padding: 14px 40px; }
+    section { padding: 60px 40px; }
+    .hero { padding: 72px 40px 80px; }
+    .menu-grid { grid-template-columns: 1fr 1fr 1fr; }
+    .area-grid { grid-template-columns: repeat(4, 1fr); }
+    .info-cards { grid-template-columns: repeat(4, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <svg class="nav-cat" viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="40" cy="40" r="38" fill="#0A2E5C"/>
+      <!-- cat silhouette -->
+      <path d="M28 52 Q26 42 30 36 Q34 28 40 27 Q46 28 50 36 Q54 42 52 52 Q46 58 40 58 Q34 58 28 52Z" fill="#C7B18A"/>
+      <path d="M32 27 L28 18 L35 25Z" fill="#C7B18A"/>
+      <path d="M48 27 L52 18 L45 25Z" fill="#C7B18A"/>
+      <circle cx="36" cy="38" r="2" fill="#0A2E5C"/>
+      <circle cx="44" cy="38" r="2" fill="#0A2E5C"/>
+      <path d="M38 42 Q40 44 42 42" stroke="#0A2E5C" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <path d="M40 42 L40 44" stroke="#0A2E5C" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M50 40 L56 38 M50 42 L56 42" stroke="#0A2E5C" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- tail -->
+      <path d="M28 52 Q20 56 22 62 Q24 66 28 64 Q30 60 32 56" fill="#C7B18A"/>
+    </svg>
+    <span class="nav-name">Meowchi</span>
+  </a>
+  <a class="nav-wa" href="https://wa.me/+201507137065" target="_blank">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.14 1.545 5.875L0 24l6.336-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 01-5.031-1.383l-.36-.214-3.762.897.953-3.669-.234-.374A9.771 9.771 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    Order WA
+  </a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Cairo · Indonesian Dimsum & Mochi</div>
+  <div class="hero-logo-wrap">
+    <svg class="hero-cat-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="46" fill="rgba(199,177,138,0.15)" stroke="rgba(199,177,138,0.3)" stroke-width="1"/>
+      <path d="M34 65 Q31 52 36 44 Q41 34 50 33 Q59 34 64 44 Q69 52 66 65 Q59 73 50 73 Q41 73 34 65Z" fill="#C7B18A"/>
+      <path d="M38 33 L33 21 L42 31Z" fill="#C7B18A"/>
+      <path d="M62 33 L67 21 L58 31Z" fill="#C7B18A"/>
+      <circle cx="44" cy="47" r="2.5" fill="rgba(10,46,92,0.7)"/>
+      <circle cx="56" cy="47" r="2.5" fill="rgba(10,46,92,0.7)"/>
+      <path d="M47 53 Q50 56 53 53" stroke="rgba(10,46,92,0.6)" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <path d="M50 53 L50 56" stroke="rgba(10,46,92,0.6)" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M64 48 L72 45 M64 51 L72 51" stroke="rgba(199,177,138,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M36 48 L28 45 M36 51 L28 51" stroke="rgba(199,177,138,0.6)" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <h1>Meowchi</h1>
+  <p class="hero-tagline">delight in every bite</p>
+  <div class="hero-pills">
+    <span class="pill">🥟 Dimsum</span>
+    <span class="pill">🍡 Mochi</span>
+    <span class="pill">🍚 Mentai Rice</span>
+    <span class="pill">📦 Delivery Setiap Hari</span>
+  </div>
+  <a href="#order" class="hero-cta">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.14 1.545 5.875L0 24l6.336-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 01-5.031-1.383l-.36-.214-3.762.897.953-3.669-.234-.374A9.771 9.771 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    Pesan Sekarang
+  </a>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label">Menu Kami</div>
+  <div class="section-title">Pilih Favoritmu</div>
+
+  <div class="tab-scroll">
+    <button class="tab-btn active" onclick="switchTab('mochi-cream', this)">Mochi Cream</button>
+    <button class="tab-btn" onclick="switchTab('mochi-bites', this)">Mochi Bites</button>
+    <button class="tab-btn" onclick="switchTab('dimsum', this)">Dimsum</button>
+    <button class="tab-btn" onclick="switchTab('mentai', this)">Mentai Rice</button>
+    <button class="tab-btn" onclick="switchTab('bundle', this)">Bundle</button>
+  </div>
+
+  <!-- MOCHI CREAM -->
+  <div class="tab-panel active" id="tab-mochi-cream">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Tiramisu Mochi Cream</div>
+        <div class="menu-card-desc">Mochi lembut dengan isian krim tiramisu yang creamy dan seimbang</div>
+        <div class="price-row">
+          <span class="price-chip">Whipped 40 LE</span>
+          <span class="price-chip">Cheese 48 LE</span>
+        </div>
+        <select class="variant-select" id="v-tiramisu">
+          <option value="Whipped Cream|40">Whipped Cream — 40 LE</option>
+          <option value="Cheese Cream|48">Cheese Cream — 48 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Tiramisu Mochi Cream', this, 'v-tiramisu')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Durian Mochi Cream</div>
+        <div class="menu-card-desc">Mochi lembut dengan cita rasa durian yang khas dan legit</div>
+        <div class="price-row">
+          <span class="price-chip">Whipped 40 LE</span>
+          <span class="price-chip">Cheese 48 LE</span>
+        </div>
+        <select class="variant-select" id="v-durian">
+          <option value="Whipped Cream|40">Whipped Cream — 40 LE</option>
+          <option value="Cheese Cream|48">Cheese Cream — 48 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Durian Mochi Cream', this, 'v-durian')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Blueberry Mochi Cream</div>
+        <div class="menu-card-desc">Perpaduan krim lembut dan rasa blueberry yang segar</div>
+        <div class="price-row">
+          <span class="price-chip">Whipped 40 LE</span>
+          <span class="price-chip">Cheese 48 LE</span>
+        </div>
+        <select class="variant-select" id="v-blueberry">
+          <option value="Whipped Cream|40">Whipped Cream — 40 LE</option>
+          <option value="Cheese Cream|48">Cheese Cream — 48 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Blueberry Mochi Cream', this, 'v-blueberry')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Chocolate Mochi Cream</div>
+        <div class="menu-card-desc">Mochi dengan isian cokelat kaya rasa yang memanjakan lidah</div>
+        <div class="price-row">
+          <span class="price-chip">Whipped 40 LE</span>
+          <span class="price-chip">Cheese 48 LE</span>
+        </div>
+        <select class="variant-select" id="v-choco">
+          <option value="Whipped Cream|40">Whipped Cream — 40 LE</option>
+          <option value="Cheese Cream|48">Cheese Cream — 48 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Chocolate Mochi Cream', this, 'v-choco')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Oreo Mochi Cream</div>
+        <div class="menu-card-desc">Mochi lembut dengan krim dan remahan Oreo yang renyah</div>
+        <div class="price-row">
+          <span class="price-chip">Whipped 40 LE</span>
+          <span class="price-chip">Cheese 48 LE</span>
+        </div>
+        <select class="variant-select" id="v-oreo">
+          <option value="Whipped Cream|40">Whipped Cream — 40 LE</option>
+          <option value="Cheese Cream|48">Cheese Cream — 48 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Oreo Mochi Cream', this, 'v-oreo')">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOCHI BITES -->
+  <div class="tab-panel" id="tab-mochi-bites">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Chocoreo Mochi Bites</div>
+        <div class="menu-card-desc">Gigitan mochi mini dengan perpaduan cokelat dan Oreo</div>
+        <div class="price-row">
+          <span class="price-chip">9 pcs — 69 LE</span>
+          <span class="price-chip">12 pcs — 79 LE</span>
+        </div>
+        <select class="variant-select" id="v-chocoreo">
+          <option value="9 pcs|69">9 pcs — 69 LE</option>
+          <option value="12 pcs|79">12 pcs — 79 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Chocoreo Mochi Bites', this, 'v-chocoreo')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Blueberry Mochi Bites</div>
+        <div class="menu-card-desc">Mochi bites dengan rasa blueberry yang segar dan manis</div>
+        <div class="price-row">
+          <span class="price-chip">9 pcs — 69 LE</span>
+          <span class="price-chip">12 pcs — 79 LE</span>
+        </div>
+        <select class="variant-select" id="v-bbites">
+          <option value="9 pcs|69">9 pcs — 69 LE</option>
+          <option value="12 pcs|79">12 pcs — 79 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Blueberry Mochi Bites', this, 'v-bbites')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Vanilla Mochi Bites</div>
+        <div class="menu-card-desc">Mochi bites dengan rasa vanilla yang lembut dan harum</div>
+        <div class="price-row">
+          <span class="price-chip">9 pcs — 69 LE</span>
+          <span class="price-chip">12 pcs — 79 LE</span>
+        </div>
+        <select class="variant-select" id="v-vanilla">
+          <option value="9 pcs|69">9 pcs — 69 LE</option>
+          <option value="12 pcs|79">12 pcs — 79 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Vanilla Mochi Bites', this, 'v-vanilla')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Durian Mochi Bites</div>
+        <div class="menu-card-desc">Mochi bites dengan rasa durian autentik yang khas</div>
+        <div class="price-row">
+          <span class="price-chip">9 pcs — 69 LE</span>
+          <span class="price-chip">12 pcs — 79 LE</span>
+        </div>
+        <select class="variant-select" id="v-durianbites">
+          <option value="9 pcs|69">9 pcs — 69 LE</option>
+          <option value="12 pcs|79">12 pcs — 79 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Durian Mochi Bites', this, 'v-durianbites')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Mix Bites</div>
+        <div class="menu-card-desc">Kombinasi berbagai varian mochi bites dalam satu box</div>
+        <div class="price-row">
+          <span class="price-chip">9 pcs — 69 LE</span>
+          <span class="price-chip">12 pcs — 79 LE</span>
+        </div>
+        <select class="variant-select" id="v-mix">
+          <option value="9 pcs|69">9 pcs — 69 LE</option>
+          <option value="12 pcs|79">12 pcs — 79 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Mix Bites', this, 'v-mix')">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIMSUM -->
+  <div class="tab-panel" id="tab-dimsum">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Dimsum Original</div>
+        <div class="menu-card-desc">Dimsum ayam kukus dengan cita rasa gurih klasik</div>
+        <div class="price-row">
+          <span class="price-chip">4 pcs — 75 LE</span>
+          <span class="price-chip">6 pcs — 100 LE</span>
+        </div>
+        <select class="variant-select" id="v-dsori">
+          <option value="4 pcs|75">4 pcs — 75 LE</option>
+          <option value="6 pcs|100">6 pcs — 100 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Dimsum Original', this, 'v-dsori')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Dimsum Mentai</div>
+        <div class="menu-card-desc">Dimsum ayam dengan saus mentai creamy — favorit pelanggan</div>
+        <div class="price-row">
+          <span class="price-chip">4 pcs — 85 LE</span>
+          <span class="price-chip">6 pcs — 115 LE</span>
+        </div>
+        <select class="variant-select" id="v-dsmentai">
+          <option value="4 pcs|85">4 pcs — 85 LE</option>
+          <option value="6 pcs|115">6 pcs — 115 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Dimsum Mentai', this, 'v-dsmentai')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Dimsum Katsuobushi</div>
+        <div class="menu-card-desc">Dimsum ayam dengan topping katsuobushi yang gurih dan aromatik</div>
+        <div class="price-row">
+          <span class="price-chip">4 pcs — 90 LE</span>
+          <span class="price-chip">6 pcs — 115 LE</span>
+        </div>
+        <select class="variant-select" id="v-dskats">
+          <option value="4 pcs|90">4 pcs — 90 LE</option>
+          <option value="6 pcs|115">6 pcs — 115 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Dimsum Katsuobushi', this, 'v-dskats')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Dimsum Cheese</div>
+        <div class="menu-card-desc">Dimsum ayam dengan lelehan saus keju yang creamy dan kaya rasa</div>
+        <div class="price-row">
+          <span class="price-chip">4 pcs — 90 LE</span>
+          <span class="price-chip">6 pcs — 120 LE</span>
+        </div>
+        <select class="variant-select" id="v-dscheese">
+          <option value="4 pcs|90">4 pcs — 90 LE</option>
+          <option value="6 pcs|120">6 pcs — 120 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Dimsum Cheese', this, 'v-dscheese')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Dimsum Mix</div>
+        <div class="menu-card-desc">Kombinasi berbagai varian dimsum favorit dalam satu porsi</div>
+        <div class="price-row">
+          <span class="price-chip">4 pcs — 90 LE</span>
+          <span class="price-chip">6 pcs — 120 LE</span>
+        </div>
+        <select class="variant-select" id="v-dsmix">
+          <option value="4 pcs|90">4 pcs — 90 LE</option>
+          <option value="6 pcs|120">6 pcs — 120 LE</option>
+        </select>
+        <button class="add-btn" onclick="addToCart('Dimsum Mix', this, 'v-dsmix')">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Party Box</div>
+        <div class="menu-card-desc">Paket dimsum ukuran besar yang cocok untuk dinikmati bersama</div>
+        <div class="price-row">
+          <span class="price-chip">16 pcs — 310 LE</span>
+        </div>
+        <button class="add-btn" onclick="addToCartFixed('Party Box (16 pcs)', 310, this)">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Family Box</div>
+        <div class="menu-card-desc">Paket dimsum keluarga dengan porsi lebih banyak dan hemat</div>
+        <div class="price-row">
+          <span class="price-chip">26 pcs — 485 LE</span>
+        </div>
+        <button class="add-btn" onclick="addToCartFixed('Family Box (26 pcs)', 485, this)">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENTAI RICE -->
+  <div class="tab-panel" id="tab-mentai">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Mentai Rice Crabstick</div>
+        <div class="menu-card-desc">Nasi mentai creamy dengan topping crabstick yang gurih</div>
+        <div class="price-row"><span class="price-chip">70 LE</span></div>
+        <button class="add-btn" onclick="addToCartFixed('Mentai Rice Crabstick', 70, this)">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Mentai Rice Chicken Strip</div>
+        <div class="menu-card-desc">Nasi mentai dengan chicken strip crispy dan saus mentai khas</div>
+        <div class="price-row"><span class="price-chip">85 LE</span></div>
+        <button class="add-btn" onclick="addToCartFixed('Mentai Rice Chicken Strip', 85, this)">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Mentai Rice Smoked Beef</div>
+        <div class="menu-card-desc">Nasi mentai premium dengan smoked beef yang kaya rasa</div>
+        <div class="price-row"><span class="price-chip">85 LE</span></div>
+        <button class="add-btn" onclick="addToCartFixed('Mentai Rice Smoked Beef', 85, this)">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Mentai Rice Tuna</div>
+        <div class="menu-card-desc">Nasi mentai dengan topping tuna yang gurih dan lezat</div>
+        <div class="price-row"><span class="price-chip">85 LE</span></div>
+        <button class="add-btn" onclick="addToCartFixed('Mentai Rice Tuna', 85, this)">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BUNDLE -->
+  <div class="tab-panel" id="tab-bundle">
+    <div class="menu-grid">
+      <div class="menu-card">
+        <div class="menu-card-name">Paket Nyam-Nyam</div>
+        <div class="menu-card-desc">Dimsum Mentai 4 pcs + Mochi Whipped Cream</div>
+        <div class="price-row"><span class="price-chip" style="background:#EDE3D3;color:#0A2E5C;font-size:14px;padding:6px 14px;">120 LE</span></div>
+        <button class="add-btn" onclick="addToCartFixed('Paket Nyam-Nyam', 120, this)">+ Tambah</button>
+      </div>
+      <div class="menu-card">
+        <div class="menu-card-name">Paket Meowlicious</div>
+        <div class="menu-card-desc">Dimsum Mentai 6 pcs + Mochi Whipped Cream + Mentai Rice Chicken Strip</div>
+        <div class="price-row"><span class="price-chip" style="background:#EDE3D3;color:#0A2E5C;font-size:14px;padding:6px 14px;">230 LE</span></div>
+        <button class="add-btn" onclick="addToCartFixed('Paket Meowlicious', 230, this)">+ Tambah</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CART -->
+<section class="cart-section" id="cart">
+  <div class="section-label">Pesananmu</div>
+  <div class="section-title">Keranjang</div>
+  <div id="cart-list">
+    <div class="cart-empty" id="cart-empty-msg">Keranjang masih kosong.<br>Tambah menu favoritmu dulu 🐱</div>
+  </div>
+  <div class="cart-total" id="cart-total" style="display:none;">
+    <span class="cart-total-label">Total</span>
+    <span class="cart-total-price" id="total-price">0 LE</span>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section class="form-section" id="order">
+  <div class="section-label">Langkah Terakhir</div>
+  <div class="section-title">Detail Pengiriman</div>
+
+  <div class="form-group">
+    <label class="form-label">Nama Lengkap *</label>
+    <input type="text" class="form-input" id="f-name" placeholder="Nama kamu">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Tanggal Pengiriman *</label>
+    <input type="date" class="form-input" id="f-date">
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Metode Penerimaan *</label>
+    <div class="delivery-options">
+      <div class="delivery-opt selected" id="opt-delivery" onclick="selectDelivery('delivery')">
+        <div class="delivery-opt-title">🚚 Delivery</div>
+        <div class="delivery-opt-sub">Dikirim ke lokasi kamu</div>
+      </div>
+      <div class="delivery-opt" id="opt-pickup" onclick="selectDelivery('pickup')">
+        <div class="delivery-opt-title">🏠 Self Pickup</div>
+        <div class="delivery-opt-sub">Ambil di House of Meowchi</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="area-select-wrap visible" id="area-wrap">
+    <div class="form-group">
+      <label class="form-label">Area Pengiriman *</label>
+      <select class="form-select" id="f-area" onchange="updateDeliveryFee()">
+        <option value="">— Pilih area —</option>
+        <option value="Asyir|10">Asyir (+10 LE)</option>
+        <option value="Sabi'|20">Mahkamah – Sabi' (+20 LE)</option>
+        <option value="Gamaliya – Buuts|25">Gamaliya – Buuts (+25 LE)</option>
+        <option value="Darb Ahmar – Aslan|30">Darb Ahmar – Aslan (+30 LE)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Alamat Lengkap *</label>
+      <input type="text" class="form-input" id="f-address" placeholder="Nama jalan, gedung, nomor kamar, dll">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Link Google Maps <span style="color:#aaa;font-weight:400;text-transform:none">(opsional tapi sangat membantu)</span></label>
+      <input type="text" class="form-input" id="f-maps" placeholder="https://maps.app.goo.gl/...">
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label class="form-label">Catatan Tambahan</label>
+    <textarea class="form-textarea" id="f-notes" placeholder="Contoh: jangan terlalu manis, no spicy, dll"></textarea>
+  </div>
+
+  <!-- Delivery fee info -->
+  <div id="fee-summary" style="display:none;background:var(--beige-light);border-radius:10px;padding:14px 16px;margin-bottom:16px;">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;">
+      <span>Subtotal menu</span>
+      <span id="fee-subtotal">0 LE</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px;">
+      <span>Biaya pengiriman</span>
+      <span id="fee-delivery">0 LE</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:600;color:var(--navy);border-top:1px solid #d8ccb8;padding-top:8px;">
+      <span>Total Bayar</span>
+      <span id="fee-total">0 LE</span>
+    </div>
+  </div>
+
+  <button class="order-btn" onclick="sendOrder()">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.14 1.545 5.875L0 24l6.336-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 01-5.031-1.383l-.36-.214-3.762.897.953-3.669-.234-.374A9.771 9.771 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z"/></svg>
+    Kirim Order via WhatsApp
+  </button>
+  <p class="order-note">Pesanan akan dikirim langsung ke WA Meowchi.<br>Batas order same-day: <strong>09.00 pagi</strong> · Maks. 40 slot/hari</p>
+</section>
+
+<!-- DELIVERY INFO -->
+<section class="delivery-section">
+  <div class="section-label">Layanan Pengiriman</div>
+  <div class="section-title">Area & Biaya Tausil</div>
+
+  <div class="area-grid">
+    <div class="area-card">
+      <div class="area-name">Asyir</div>
+      <div class="area-fee">10 LE</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">Mahkamah – Sabi'</div>
+      <div class="area-fee">20 LE</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">Gamaliya – Buuts</div>
+      <div class="area-fee">25 LE</div>
+    </div>
+    <div class="area-card">
+      <div class="area-name">Darb Ahmar – Aslan</div>
+      <div class="area-fee">30 LE</div>
+    </div>
+  </div>
+
+  <div class="info-cards">
+    <div class="info-card">
+      <div class="info-icon">🕐</div>
+      <div class="info-card-label">Batas Order</div>
+      <div class="info-card-val">Same-day: sebelum 09.00 pagi</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📅</div>
+      <div class="info-card-label">Operasional</div>
+      <div class="info-card-val">Setiap hari · 12.00 – 18.00</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">📦</div>
+      <div class="info-card-label">Kapasitas</div>
+      <div class="info-card-val">Maks. 40 alamat/hari</div>
+    </div>
+    <div class="info-card">
+      <div class="info-icon">🛒</div>
+      <div class="info-card-label">Min. Order</div>
+      <div class="info-card-val">2 item untuk delivery</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">Meowchi</div>
+  <div class="footer-tagline">delight in every bite</div>
+  <div class="footer-links">
+    <a href="https://wa.me/+201507137065" target="_blank">WhatsApp</a>
+    <a href="https://linktr.ee/lhyre47" target="_blank">Linktree</a>
+    <a href="https://maps.app.goo.gl/BpEJhvadFGaEvkEm9" target="_blank">Lokasi</a>
+  </div>
+  <div>© 2025 Meowchi · Cairo, Egypt</div>
+</footer>
+
+<!-- CART FLOAT -->
+<a href="#cart" class="cart-float" id="cart-float">
+  <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <span class="cart-badge" id="cart-badge">0</span>
+</a>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  let cart = [];
+  let deliveryMode = 'delivery';
+  let deliveryFee = 0;
+
+  function switchTab(id, btn) {
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function addToCart(name, btn, variantId) {
+    const sel = document.getElementById(variantId);
+    const [variantName, price] = sel.value.split('|');
+    pushCart(name, variantName, parseInt(price));
+    feedback(btn);
+  }
+
+  function addToCartFixed(name, price, btn) {
+    pushCart(name, null, price);
+    feedback(btn);
+  }
+
+  function pushCart(name, variant, price) {
+    const key = name + (variant ? '|' + variant : '');
+    const existing = cart.find(i => i.key === key);
+    if (existing) {
+      existing.qty++;
+    } else {
+      cart.push({ key, name, variant, price, qty: 1 });
+    }
+    renderCart();
+    showToast(name + ' ditambahkan 🐱');
+    updateFeeSummary();
+  }
+
+  function feedback(btn) {
+    const orig = btn.textContent;
+    btn.textContent = '✓ Ditambahkan';
+    btn.classList.add('added');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('added');
+    }, 1200);
+  }
+
+  function changeQty(key, delta) {
+    const item = cart.find(i => i.key === key);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) cart = cart.filter(i => i.key !== key);
+    renderCart();
+    updateFeeSummary();
+  }
+
+  function renderCart() {
+    const list = document.getElementById('cart-list');
+    const empty = document.getElementById('cart-empty-msg');
+    const totalWrap = document.getElementById('cart-total');
+    const badge = document.getElementById('cart-badge');
+    const floatBtn = document.getElementById('cart-float');
+
+    if (cart.length === 0) {
+      list.innerHTML = '';
+      list.appendChild(empty);
+      empty.style.display = 'block';
+      totalWrap.style.display = 'none';
+      badge.style.display = 'none';
+      return;
+    }
+
+    empty.style.display = 'none';
+    list.innerHTML = '';
+
+    let total = 0;
+    let count = 0;
+
+    cart.forEach(item => {
+      total += item.price * item.qty;
+      count += item.qty;
+
+      const div = document.createElement('div');
+      div.className = 'cart-item';
+      div.innerHTML = `
+        <div style="flex:1">
+          <div class="cart-item-name">${item.name}</div>
+          ${item.variant ? `<div class="cart-item-variant">${item.variant}</div>` : ''}
+        </div>
+        <div class="qty-ctrl">
+          <button class="qty-btn" onclick="changeQty('${item.key}', -1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.key}', 1)">+</button>
+        </div>
+        <div class="cart-item-price">${item.price * item.qty} LE</div>
+      `;
+      list.appendChild(div);
+    });
+
+    totalWrap.style.display = 'flex';
+    document.getElementById('total-price').textContent = total + ' LE';
+
+    badge.textContent = count;
+    badge.style.display = 'flex';
+  }
+
+  function selectDelivery(mode) {
+    deliveryMode = mode;
+    document.getElementById('opt-delivery').classList.toggle('selected', mode === 'delivery');
+    document.getElementById('opt-pickup').classList.toggle('selected', mode === 'pickup');
+    document.getElementById('area-wrap').classList.toggle('visible', mode === 'delivery');
+    if (mode === 'pickup') {
+      deliveryFee = 0;
+    }
+    updateFeeSummary();
+  }
+
+  function updateDeliveryFee() {
+    const sel = document.getElementById('f-area');
+    if (!sel.value) { deliveryFee = 0; }
+    else {
+      const parts = sel.value.split('|');
+      deliveryFee = parseInt(parts[1]);
+    }
+    updateFeeSummary();
+  }
+
+  function updateFeeSummary() {
+    const feeSec = document.getElementById('fee-summary');
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    if (subtotal === 0) { feeSec.style.display = 'none'; return; }
+    feeSec.style.display = 'block';
+    document.getElementById('fee-subtotal').textContent = subtotal + ' LE';
+    document.getElementById('fee-delivery').textContent = deliveryMode === 'delivery' ? deliveryFee + ' LE' : 'Gratis';
+    document.getElementById('fee-total').textContent = (subtotal + (deliveryMode === 'delivery' ? deliveryFee : 0)) + ' LE';
+  }
+
+  function sendOrder() {
+    if (cart.length === 0) { showToast('Tambah menu dulu ya! 🐱'); return; }
+
+    const name = document.getElementById('f-name').value.trim();
+    const date = document.getElementById('f-date').value;
+    const notes = document.getElementById('f-notes').value.trim();
+
+    if (!name) { showToast('Isi nama dulu ya!'); return; }
+    if (!date) { showToast('Pilih tanggal pengiriman!'); return; }
+
+    let msg = '🐱 *PESANAN MEOWCHI*\n';
+    msg += '━━━━━━━━━━━━━━━━━\n\n';
+    msg += `👤 *Nama:* ${name}\n`;
+    msg += `📅 *Tanggal:* ${formatDate(date)}\n`;
+
+    if (deliveryMode === 'delivery') {
+      const areaVal = document.getElementById('f-area').value;
+      const address = document.getElementById('f-address').value.trim();
+      const maps = document.getElementById('f-maps').value.trim();
+
+      if (!areaVal) { showToast('Pilih area pengiriman!'); return; }
+      if (!address) { showToast('Isi alamat lengkap dulu!'); return; }
+
+      const areaName = areaVal.split('|')[0];
+      msg += `🚚 *Metode:* Delivery\n`;
+      msg += `🗺️ *Area:* ${areaName}\n`;
+      msg += `📍 *Alamat:* ${address}\n`;
+      if (maps) msg += `🔗 *Maps:* ${maps}\n`;
+    } else {
+      msg += `🏠 *Metode:* Self Pickup\n`;
+    }
+
+    msg += '\n🍽️ *Pesanan:*\n';
+    let subtotal = 0;
+    cart.forEach(item => {
+      const line = `• ${item.name}${item.variant ? ' (' + item.variant + ')' : ''} x${item.qty} = ${item.price * item.qty} LE`;
+      msg += line + '\n';
+      subtotal += item.price * item.qty;
+    });
+
+    msg += `\n💰 *Subtotal:* ${subtotal} LE\n`;
+    if (deliveryMode === 'delivery' && deliveryFee > 0) {
+      msg += `🚚 *Ongkir:* ${deliveryFee} LE\n`;
+      msg += `✅ *Total Bayar:* ${subtotal + deliveryFee} LE\n`;
+    } else {
+      msg += `✅ *Total Bayar:* ${subtotal} LE\n`;
+    }
+
+    if (notes) msg += `\n📝 *Catatan:* ${notes}\n`;
+
+    msg += '\n_Dikirim via meowchi.site_';
+
+    const waUrl = 'https://wa.me/+201507137065?text=' + encodeURIComponent(msg);
+    window.open(waUrl, '_blank');
+  }
+
+  function formatDate(d) {
+    const dt = new Date(d);
+    const days = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'];
+    const months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+    return `${days[dt.getDay()]}, ${dt.getDate()} ${months[dt.getMonth()]} ${dt.getFullYear()}`;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // Set today as min date
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f-date').min = today;
+  document.getElementById('f-date').value = today;
+</script>
+</body>
+</html>
